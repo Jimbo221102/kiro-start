@@ -60,7 +60,9 @@ export class PhysicsSystem {
 
   private update(timestamp: number) {
     // Calculate delta time in seconds
-    const deltaTime = (timestamp - this.lastTimestamp) / 1000;
+    // Cap at 100ms to prevent huge jumps when tab is backgrounded and re-focused
+    const rawDelta = (timestamp - this.lastTimestamp) / 1000;
+    const deltaTime = Math.min(rawDelta, 0.1);
     this.lastTimestamp = timestamp;
     
     // Update physics for all objects
